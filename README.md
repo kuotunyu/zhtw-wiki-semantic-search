@@ -122,3 +122,9 @@ python scripts/deploy_space.py
 - 維基百科段落文字:[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant)
   © Wikipedia 貢獻者(每筆結果都附原始條目連結;索引資料的完整署名見
   [dataset repo](https://huggingface.co/datasets/steven0226/zhtw-wiki-semsearch-index))
+
+## Source repository
+
+程式碼、索引建置與部署腳本都在 GitHub：<https://github.com/kuotunyu/zhtw-wiki-semantic-search>。GitHub `kuotunyu` 與 Hugging Face `steven0226` 為同一人。
+
+Source code, index build and deployment scripts live at <https://github.com/kuotunyu/zhtw-wiki-semantic-search>. GitHub `kuotunyu` and Hugging Face `steven0226` are the same author.
