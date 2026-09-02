@@ -111,7 +111,7 @@ python scripts/deploy_space.py
 
 | 項目 | 數值 |
 |---|---|
-| 50k 段落 GPU 編碼(4090, fp16, batch 128) | 52.2 秒(約 958 句/秒) |
+| 50k 段落 GPU 編碼(4090, fp16, batch 128) | 52.2 秒(約 958 句/秒),見 [docs/evidence/build_stats.json](docs/evidence/build_stats.json)(2026-07-11 單次量測) |
 | FAISS IndexFlatIP 檔案大小 | ~205 MB(50,000 × 1024 × fp32) |
 | Space 查詢延遲(ZeroGPU host CPU) | 編碼 ~1–3s + 檢索 <1ms |
 | Space 冷啟動 | ~5 分鐘(裝套件 + 下載模型/索引 + 建 BM25) |

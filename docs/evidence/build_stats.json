@@ -1,0 +1,11 @@
+{
+  "num_paragraphs": 50000,
+  "dim": 1024,
+  "model": "BAAI/bge-m3",
+  "precision": "fp16 encode, fp32 index",
+  "encode_seconds": 52.2,
+  "sentences_per_sec": 958,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "batch_size": 128,
+  "built_at": "2026-07-11 23:20:55"
+}
