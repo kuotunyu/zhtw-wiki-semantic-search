@@ -33,7 +33,7 @@ tags:
 
 # 繁體中文維基百科語意搜尋索引（bge-m3 + FAISS）
 
-這個 repo 存放 [zhtw-wiki-semantic-search](https://github.com/tun0000/zhtw-wiki-semantic-search)
+這個 repo 存放 [zhtw-wiki-semantic-search](https://github.com/kuotunyu/zhtw-wiki-semantic-search)
 專案預先建好的索引，供
 [Gradio demo Space](https://huggingface.co/spaces/{username}/zhtw-wiki-semantic-search)
 啟動時下載使用。
