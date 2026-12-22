@@ -8,7 +8,7 @@ datasets==5.0.0
 pyarrow==25.0.0
 pandas==2.3.3
 opencc-python-reimplemented==0.1.7
-gradio==6.20.0
+gradio==6.34.0
 rank-bm25==0.2.2
 jieba==0.42.1
 python-dotenv==1.1.0
