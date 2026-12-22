@@ -22,7 +22,7 @@ datasets:
 讓「同義改寫也搜得到」的差異一眼可見。
 
 **🚀 線上 Demo:[Hugging Face Space](https://huggingface.co/spaces/steven0226/zhtw-wiki-semantic-search)**
-(免費 ZeroGPU Space,app 為純 CPU 程式碼;冷啟動需幾分鐘)
+(免費 ZeroGPU Space,查詢編碼使用隨需 GPU,會消耗訪客的每日 ZeroGPU 配額;冷啟動需幾分鐘)
 
 ## 為什麼做這個?
 
@@ -45,7 +45,7 @@ datasets:
 ```
 
 重的 embedding 計算(50k 段 × bge-m3)在本機 GPU 做,Space 只負責:
-把查詢句編碼成向量(CPU、約 1–3 秒)→ FAISS 內積搜尋(<1ms)→ 顯示結果。
+把查詢句編碼成向量(ZeroGPU 隨需 GPU、約 1–3 秒)→ FAISS 內積搜尋(<1ms)→ 顯示結果。
 
 ## bge-m3 是什麼?
 
@@ -97,10 +97,11 @@ python scripts/deploy_space.py
 ## 設計筆記
 
 - **HF 免費帳號政策(2026)**:新的 Gradio Space 只能建在 ZeroGPU 硬體
-  (cpu-basic 需 PRO 訂閱)。本 app 全程純 CPU 程式碼、不呼叫 GPU,
-  不消耗訪客的 ZeroGPU 配額;torch 必須 pin ZeroGPU 支援清單內的版本(2.8–2.11)
+  (cpu-basic 需 PRO 訂閱)。查詢編碼以 `@spaces.GPU` 使用隨需 GPU,
+  會消耗訪客的每日 ZeroGPU 配額;本機沒有 `spaces` 套件時才退回 CPU。
+  torch 必須 pin ZeroGPU 支援清單內的版本(2.8–2.11)
 - **模型只載一次**:app.py 在 module top-level eager 載入(Space 的
-  Building/Starting 畫面天然就是 loading 提示),並先做一次暖身編碼
+  Building/Starting 畫面天然就是 loading 提示),CPU 模式會先做一次暖身編碼
 - **BM25 基線**:rank_bm25 + jieba 斷詞,啟動時對同一批 50k 段落現場建索引,
   與語意側用完全相同的語料對照才公平
 - **CJK 路徑陷阱**:faiss 的 `write_index`/`read_index` 用窄字元 fopen,
@@ -113,7 +114,7 @@ python scripts/deploy_space.py
 |---|---|
 | 50k 段落 GPU 編碼(4090, fp16, batch 128) | 52.2 秒(約 958 句/秒),見 [docs/evidence/build_stats.json](docs/evidence/build_stats.json)(2026-07-11 單次量測) |
 | FAISS IndexFlatIP 檔案大小 | ~205 MB(50,000 × 1024 × fp32) |
-| Space 查詢延遲(ZeroGPU host CPU) | 編碼 ~1–3s + 檢索 <1ms |
+| Space 查詢延遲(ZeroGPU 隨需 GPU) | 編碼 ~1–3s + 檢索 <1ms |
 | Space 冷啟動 | ~5 分鐘(裝套件 + 下載模型/索引 + 建 BM25) |
 
 ## 授權

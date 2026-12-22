@@ -1,4 +1,4 @@
-"""建立/更新 HF Space（Gradio SDK、免費 cpu-basic），只推 app.py + requirements.txt + README.md。
+"""建立/更新 HF Space（Gradio SDK、預設 ZeroGPU），只推 app.py + requirements.txt + README.md。
 
 用 allow_patterns 白名單上傳，保證 .env / data/ 絕不外洩。重跑即重新部署。
 推送後輪詢 build 狀態直到 RUNNING 或失敗。
@@ -26,7 +26,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--space-name", default="zhtw-wiki-semantic-search")
     # 2026 起 HF 政策:免費帳號建 Gradio Space 只能選 ZeroGPU,cpu-basic 要 PRO。
-    # 本 app 全程 CPU 程式碼,跑在 ZeroGPU 硬體的 host CPU 上即可(不呼叫 GPU)。
+    # app.py 的查詢編碼以 @spaces.GPU 使用隨需 GPU,會消耗訪客的每日配額。
     ap.add_argument("--hardware", default="zero-a10g",
                     help="cpu-basic 需 PRO 訂閱;免費帳號用 zero-a10g(ZeroGPU)")
     ap.add_argument("--poll-minutes", type=int, default=20)
