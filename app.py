@@ -256,4 +256,5 @@ with gr.Blocks(title="繁中維基語意搜尋") as demo:
 demo.queue(default_concurrency_limit=1, max_size=20)
 
 if __name__ == "__main__":
-    demo.launch(css=CSS)
+    # 頁面不收檔案,但 Gradio 一律提供上傳端點;超過 1 byte 的檔案都拒收
+    demo.launch(css=CSS, run_history=False, max_file_size=1)
